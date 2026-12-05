@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4ee">
+<title>Nuvora Creative — Digital Invitation</title>
+
+<style>
+:root{
+  --bg:#f7f4ee;
+  --paper:#fffefa;
+  --ink:#3f382f;
+  --muted:#82796e;
+  --gold:#a88b63;
+  --line:#e8e0d5;
+  --dark:#514638
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 0;
+  border-bottom:1px solid var(--line)
+}
+
+.brand{
+  font-family:Georgia,serif;
+  letter-spacing:.16em;
+  font-size:19px
+}
+
+.brand small{
+  display:block;
+  font:10px/1.8 sans-serif;
+  letter-spacing:.22em;
+  color:var(--muted)
+}
+
+.nav{
+  display:flex;
+  gap:22px;
+  font-size:13px;
+  color:var(--muted)
+}
+
+.nav a{text-decoration:none}
+
+.hero{
+  padding:74px 0 58px;
+  text-align:center
+}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:.25em;
+  color:var(--gold);
+  font-weight:700
+}
+
+.hero h1{
+  font:clamp(38px,6vw,68px)/1.08 Georgia,serif;
+  font-weight:400;
+  max-width:780px;
+  margin:18px auto
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:560px;
+  line-height:1.8;
+  margin:0 auto 26px
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 19px;
+  border:1px solid var(--dark);
+  background:var(--dark);
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:.04em;
+  cursor:pointer;
+  border-radius:2px
+}
+
+.btn.light{
+  background:transparent;
+  color:var(--dark)
+}
+
+.hero-note{
+  margin:38px auto 0;
+  padding:24px;
+  border:1px solid var(--line);
+  max-width:850px;
+  background:linear-gradient(120deg,#eee7dc,#faf8f3);
+  font:italic 19px Georgia,serif;
+  color:#756650
+}
+
+section{padding:36px 0 54px}
+
+.section-head{
+  text-align:center;
+  margin-bottom:26px
+}
+
+.section-head h2{
+  font:36px Georgia,serif;
+  font-weight:400;
+  margin:9px 0
+}
+
+.section-head p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7
+}
+
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin:22px 0
+}
+
+.filter{
+  padding:9px 14px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+  border-radius:30px
+}
+
+.filter.active{
+  background:var(--dark);
+  border-color:var(--dark);
+  color:white
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px
+}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  overflow:hidden
+}
+
+.visual{
+  aspect-ratio:4/4.4;
+  background:linear-gradient(145deg,#e8dfd2,#f8f5ef);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative
+}
+
+.mock{
+  width:72%;
+  height:84%;
+  background:#fffdf8;
+  border:1px solid #d9cbb7;
+  box-shadow:0 12px 30px #51463820;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  color:#75634d
+}
+
+.mock .orn{
+  font:28px Georgia,serif;
+  color:#b39a75
+}
+
+.mock strong{
+  font:22px Georgia,serif;
+  font-weight:400;
+  margin:12px 0
+}
+
+.mock small{
+  font-size:8px;
+  letter-spacing:.2em;
+  line-height:2
+}
+
+.mock .rule{
+  width:35px;
+  border-top:1px solid #bca681;
+  margin:12px
+}
+
+.num{
+  position:absolute;
+  left:14px;
+  top:14px;
+  font-size:10px;
+  letter-spacing:.14em;
+  color:#796d5d
+}
+
+.state{
+  position:absolute;
+  right:12px;
+  top:12px;
+  background:#fffefaE8;
+  padding:6px 9px;
+  font-size:9px;
+  letter-spacing:.1em;
+  color:#78664d
+}
+
+.card-body{padding:17px}
+
+.meta{
+  font-size:10px;
+  letter-spacing:.15em;
+  color:var(--gold)
+}
+
+.card h3{
+  font:24px Georgia,serif;
+  font-weight:400;
+  margin:8px 0
+}
+
+.desc{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  min-height:38px
+}
+
+.card-actions{
+  display:flex;
+  gap:8px;
+  margin-top:15px
+}
+
+.card-actions a,
+.card-actions button{
+  flex:1;
+  text-align:center;
+  padding:10px 8px;
+  font-size:11px;
+  text-decoration:none;
+  border:1px solid var(--dark);
+  background:var(--dark);
+  color:white;
+  cursor:pointer
+}
+
+.card-actions .outline{
+  background:transparent;
+  color:var(--dark)
+}
+
+.tier-wrap{
+  background:#eee8de;
+  padding:54px 0
+}
+
+.tiers{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px
+}
+
+.tier{
+  background:var(--paper);
+  border:1px solid #e2d8ca;
+  padding:22px 17px;
+  min-height:190px
+}
+
+.tier h3{
+  font:23px Georgia,serif;
+  font-weight:400;
+  margin:10px 0
+}
+
+.tier p{
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted)
+}
+
+.tier .status{
+  font-size:9px;
+  letter-spacing:.13em;
+  color:#947c5a;
+  font-weight:700
+}
+
+.tier.current{
+  border-color:#aa916d;
+  box-shadow:0 5px 18px #51463810
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px
+}
+
+.step{
+  border-top:1px solid var(--gold);
+  padding-top:15px
+}
+
+.step b{
+  font:24px Georgia,serif;
+  color:var(--gold)
+}
+
+.step h3{
+  font:18px Georgia,serif;
+  font-weight:400;
+  margin:8px 0
+}
+
+.step p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6
+}
+
+footer{
+  background:#443b31;
+  color:#f8f4ed;
+  padding:35px 0;
+  text-align:center
+}
+
+footer p{
+  font-size:11px;
+  color:#d0c5b6;
+  line-height:1.7
+}
+
+/* MODAL DETAIL */
+.modal-bg{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#211c17a8;
+  z-index:5;
+  align-items:center;
+  justify-content:center;
+  padding:16px
+}
+
+.modal-bg.show{display:flex}
+
+.modal{
+  background:var(--paper);
+  width:min(520px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:25px;
+  position:relative
+}
+
+.close{
+  position:absolute;
+  right:14px;
+  top:12px;
+  border:0;
+  background:none;
+  font-size:24px;
+  cursor:pointer;
+  color:var(--muted)
+}
+
+.modal h2{
+  font:30px Georgia,serif;
+  font-weight:400;
+  margin:7px 0
+}
+
+.feature-list{
+  list-style:none;
+  padding:0;
+  margin:14px 0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px 16px
+}
+
+.feature-list li{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  display:flex;
+  gap:8px
+}
+
+.feature-list .check{
+  color:var(--gold);
+  font-weight:700
+}
+
+.price-box{
+  font-size:11px;
+  line-height:1.65;
+  color:var(--muted);
+  background:#f3eee6;
+  padding:13px;
+  margin:16px 0
+}
+
+.price-box strong{
+  display:block;
+  font:17px Georgia,serif;
+  color:var(--ink);
+  font-weight:400;
+  margin-top:4px
+}
+
+@media(max-width:760px){
+  .nav{gap:12px;font-size:11px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tiers{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:54px 0 40px}
+  .hero-note{font-size:16px}
+}
+
+@media(max-width:430px){
+  .feature-list{grid-template-columns:1fr}
+  .brand{font-size:16px}
+  .nav a:nth-child(2){display:none}
+  .grid{grid-template-columns:1fr}
+  .visual{aspect-ratio:4/3}
+  .mock{width:55%;height:88%}
+  .tiers{grid-template-columns:1fr 1fr}
+  .card-actions{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap top">
+  <div class="brand">
+    NUVORA CREATIVE
+    <small>DIGITAL INVITATION</small>
+  </div>
+
+  <nav class="nav">
+    <a href="#collection">Koleksi</a>
+    <a href="#tiers">Pilihan Tier</a>
+    <a href="#order">Cara Pesan</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="wrap hero">
+    <div class="eyebrow">A BEAUTIFUL WAY TO INVITE</div>
+
+    <h1>Every Story<br>Deserves an Invitation.</h1>
+
+    <p>
+      Temukan undangan digital yang dirancang untuk merayakan hari istimewamu.
+      Pilih desain, lihat demonya, lalu konsultasikan paket yang paling sesuai.
+    </p>
+
+    <a class="btn" href="#collection">JELAJAHI KOLEKSI</a>
+
+    <div class="hero-note">
+      “a togetherness that will always be there.”
+    </div>
+  </div>
+
+  <section id="collection" class="wrap">
+
+    <div class="section-head">
+      <div class="eyebrow">THE WEDDING COLLECTION</div>
+      <h2>Our Designs</h2>
+      <p>
+        Setiap detail dirancang dengan sepenuh hati untuk
+        mengabadikan momen bahagiamu. 
+        Pilih desain favoritmu dan temukan undangan 
+        yang paling sesuai dengan ceritamu.
+      </p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter active" data-ilter="All">Semua Produk</button>
+      <button class="filter" data-filter="Standard">Standard</button>
+      <button class="filter" data-filter="Classic">Classic</button>
+      <button class="filter" data-filter="Premium">Premium</button>
+      <button class="filter" data-filter="Exclusive">Exclusive</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+  </section>
+
+  <div class="tier-wrap" id="tiers">
+    <section class="wrap">
+
+      <div class="section-head">
+        <div class="eyebrow">FIND YOUR PERFECT PACKAGE</div>
+        <h2>Choose Your Tier</h2>
+        <p>
+          Semua tier sudah ditampilkan sejak awal. Saat ini desain yang tersedia
+          adalah Standard; tier lainnya disiapkan untuk koleksi berikutnya.
+        </p>
+      </div>
+
+      <div class="tiers">
+
+        <article class="tier current">
+          <div class="status">AVAILABLE NOW</div>
+          <h3>Standard</h3>
+          <p>
+            Pilihan desain awal yang sudah tersedia.
+            Cocok untuk mulai membuat undangan digital.
+          </p>
+        </article>
+
+        <article class="tier">
+          <div class="status">COMING SOON</div>
+          <h3>Classic</h3>
+          <p>
+            Paket pengembangan dengan pilihan desain
+            dan detail visual yang lebih lengkap.
+          </p>
+        </article>
+
+        <article class="tier">
+          <div class="status">COMING SOON</div>
+          <h3>Premium</h3>
+          <p>
+            Paket pengembangan untuk pengalaman undangan
+            yang lebih kaya dan interaktif.
+          </p>
+        </article>
+
+        <article class="tier">
+          <div class="status">COMING SOON</div>
+          <h3>Exclusive</h3>
+          <p>
+            Paket pengembangan untuk kebutuhan desain
+            yang lebih personal dan khusus.
+          </p>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap" id="order">
+
+    <div class="section-head">
+      <div class="eyebrow">HOW TO ORDER</div>
+      <h2>Make It Yours</h2>
+      <p>Proses pemesanan yang mudah dan personal.</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <b>01</b>
+        <h3>Pilih desain</h3>
+        <p>Temukan template wedding yang paling kamu sukai.</p>
+      </div>
+
+      <div class="step">
+        <b>02</b>
+        <h3>Lihat demo</h3>
+        <p>Periksa tampilan undangan melalui link demo.</p>
+      </div>
+
+      <div class="step">
+        <b>03</b>
+        <h3>Pilih tier</h3>
+        <p>Pilih Standard atau tanyakan ketersediaan tier lainnya.</p>
+      </div>
+
+      <div class="step">
+        <b>04</b>
+        <h3>Hubungi Nuvora</h3>
+        <p>Kirim kode produk melalui WhatsApp untuk konsultasi.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand">NUVORA CREATIVE</div>
+  <p>
+    Digital Invitation Studio<br>
+    Made with love for your special day.
+  </p>
+  <p>© <span id="year"></span> Nuvora Creative</p>
+</footer>
+
+
+<!-- POP-UP DETAIL PRODUK -->
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+
+  <div class="modal">
+
+    <button class="close" id="closeModal" aria-label="Tutup">
+      &times;
+    </button>
+
+    <div class="eyebrow" id="modalCode">WD001</div>
+
+    <h2 id="modalName">Nama Produk</h2>
+
+    <p id="modalDesc" class="desc"></p>
+
+    <div style="font:17px Georgia,serif;margin-top:20px">
+      Detail Paket Standard
+    </div>
+
+    <ul class="feature-list">
+      <li><span class="check">✓</span> Identitas mempelai</li>
+      <li><span class="check">✓</span> Detail acara pernikahan</li>
+      <li><span class="check">✓</span> Google Maps lokasi acara</li>
+      <li><span class="check">✓</span> Countdown pernikahan</li>
+      <li><span class="check">✓</span> RSVP melalui WhatsApp</li>
+      <li><span class="check">✓</span> Galeri foto hingga 10 foto</li>
+      <li><span class="check">✓</span> 2 kali revisi</li>
+    </ul>
+
+    <div class="price-box">
+      <span>Harga paket</span>
+      <strong>Hubungi kami untuk informasi harga</strong>
+    </div>
+
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+
+      <a
+        class="btn light"
+        id="demoLink"
+        href="#"
+        target="_blank"
+        rel="noopener"
+      >
+        Lihat Demo ↗
+      </a>
+
+      <button class="btn" id="orderBtn">
+        Pesan via WhatsApp
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+
+// GANTI nomor ini dengan nomor WhatsApp bisnis kamu.
+// Format: 62 tanpa tanda + atau spasi.
+const WHATSAPP_NUMBER = "62895640288844";
+
+
+// DATA PRODUK
+const products = [
+
+ {
+  code:"WD001",
+  name:"Navy Royal",
+  subtitle:"Wedding Invitation · Standard",
+  demo:"https://nuvora-id.github.io/Standar-1.4/"
+ },
+
+ {
+  code:"WD002",
+  name:"Eternal Vows",
+  subtitle:"Wedding Invitation · Standard",
+  demo:"https://nuvora-id.github.io/Standar-1.5/"
+ },
+
+ {
+  code:"WD003",
+  name:"Ivory Botanical",
+  subtitle:"Wedding Invitation · Standard",
+  demo:"https://nuvora-id.github.io/Standar-1.2/"
+ },
+
+ {
+  code:"WD004",
+  name:"Golden Promise",
+  subtitle:"Wedding Invitation · Standard",
+  demo:"https://nuvora-id.github.io/Standar-1.3/"
+ },
+
+ {
+  code:"WD005",
+  name:"Modern Elegant",
+  subtitle:"Wedding Invitation · Standard",
+  demo:"https://nuvora-id.github.io/Standar-1.1/"
+ },
+
+{
+  code:"WD006",
+  name:"Black Gold",
+  subtitle:"Wedding Invitation · Standard",
+  demo:"https://nuvora-id.github.io/standar-1.6/"
+}
+];
+
+
+let activeFilter="All";
+let selectedProduct=null;
+
+const grid=document.getElementById("productGrid");
+
+
+// MENAMPILKAN PRODUK
+function render(){
+
+ const list=products.filter(p=>
+   activeFilter==="All" || activeFilter==="Standard"
+ );
+
+ grid.innerHTML=list.map(p=>`
+
+  <article class="card">
+
+    <div class="visual">
+
+      <span class="num">${p.code}</span>
+      <span class="state">STANDARD</span>
+
+      <div class="mock">
+
+        <div class="orn">❧</div>
+
+        <small>THE WEDDING OF</small>
+
+        <strong>${p.name}</strong>
+
+        <div class="rule"></div>
+
+        <small>
+          TOGETHER WITH THEIR FAMILIES<br>
+          INVITE YOU TO CELEBRATE
+        </small>
+
+        <div class="orn" style="font-size:18px;margin-top:14px">
+          ✦
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="meta">${p.code} · WEDDING</div>
+
+      <h3>${p.name}</h3>
+
+      <div class="desc">
+        ${p.subtitle}. Klik untuk melihat detail paket dan demo.
+      </div>
+
+      <div class="card-actions">
+
+        <button onclick="openProduct('${p.code}')">
+          Detail
+        </button>
+
+        <a
+          class="outline"
+          href="${p.demo}"
+          target="_blank"
+          rel="noopener"
+        >
+          Lihat Demo ↗
+        </a>
+
+      </div>
+
+    </div>
+
+  </article>
+
+ `).join("");
+
+}
+
+
+// MEMBUKA DETAIL PRODUK
+function openProduct(code){
+
+  selectedProduct=products.find(p=>p.code===code);
+
+  document.getElementById("modalCode").textContent=
+    selectedProduct.code;
+
+  document.getElementById("modalName").textContent=
+    selectedProduct.name;
+
+  document.getElementById("modalDesc").textContent=
+    selectedProduct.subtitle;
+
+  document.getElementById("demoLink").href=
+    selectedProduct.demo;
+
+  document.getElementById("modalBg").classList.add("show");
+
+}
+
+
+// TOMBOL PESAN WHATSAPP
+document.getElementById("orderBtn").onclick=()=>{
+
+  if(!selectedProduct)return;
+
+  const msg=
+    `Halo Nuvora Creative, saya tertarik dengan undangan ${selectedProduct.name} (${selectedProduct.code}) paket Standard. Mohon info harga dan cara pemesanannya.`;
+
+  if(
+    !WHATSAPP_NUMBER ||
+    WHATSAPP_NUMBER==="6281234567890"
+  ){
+
+    alert(
+      "Silakan ganti WHATSAPP_NUMBER di bagian script website dengan nomor WhatsApp bisnis kamu terlebih dahulu."
+    );
+
+    return;
+  }
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+    "_blank"
+  );
+
+};
+
+
+// TUTUP MODAL
+document.getElementById("closeModal").onclick=()=>{
+  document.getElementById("modalBg").classList.remove("show");
+};
+
+document.getElementById("modalBg").onclick=e=>{
+
+  if(e.target.id==="modalBg"){
+    e.currentTarget.classList.remove("show");
+  }
+
+};
+
+
+// FILTER PRODUK
+document.querySelectorAll(".filter").forEach(btn=>{
+
+  btn.onclick=()=>{
+
+    activeFilter=btn.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(b=>
+      b.classList.toggle("active",b===btn)
+    );
+
+    render();
+
+  };
+
+});
+
+
+// TAHUN FOOTER
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+
+// JALANKAN WEBSITE
+render();
+
+</script>
+
+</body>
+</html>
