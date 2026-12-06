@@ -248,6 +248,60 @@ section{padding:36px 0 54px}
   min-height:38px
 }
 
+/* HARGA PRODUK */
+.product-price{
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  margin-top:13px;
+}
+
+.price-old{
+  font-size:11px;
+  color:#a49a8e;
+  text-decoration:line-through;
+}
+
+.price-new{
+  font:23px Georgia,serif;
+  color:#9b7655;
+}
+
+.promo-label{
+  display:inline-block;
+  margin-top:7px;
+  padding:6px 10px;
+  background:#f3eee6;
+  color:#927451;
+  font-size:9px;
+  letter-spacing:.04em;
+  border-radius:20px;
+}
+
+/* HARGA DI POP-UP */
+.price-box .old-price{
+  display:block;
+  font-size:11px;
+  color:#9b9185;
+  text-decoration:line-through;
+  margin-top:8px;
+}
+
+.price-box .new-price{
+  display:block;
+  font:25px Georgia,serif;
+  color:#9b7655;
+  margin-top:3px;
+}
+
+.price-box .price-note{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+
 .card-actions{
   display:flex;
   gap:8px;
@@ -511,7 +565,39 @@ footer p{
       <button class="filter" data-filter="Exclusive">Exclusive</button>
     </div>
 
-    <div class="grid" id="productGrid"></div>
+    
+<div style="
+  max-width:600px;
+  margin:25px auto;
+  padding:20px;
+  text-align:center;
+  background:#eee8de;
+  border:1px solid var(--line);
+">
+  <div class="eyebrow">SPECIAL LAUNCHING OFFER</div>
+
+  <h3 style="
+    font:26px Georgia,serif;
+    font-weight:400;
+    margin:10px 0;
+  ">
+    A Special Price for Your Special Day
+  </h3>
+
+  <p style="
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+    margin:0;
+  ">
+    Nikmati undangan digital Standard hanya
+    <strong style="color:#9b7655">Rp99.000</strong>
+    dari harga normal Rp149.000.
+    <br>
+    Berlaku untuk 10 pelanggan pertama.
+  </p>
+</div>
+<div class="grid" id="productGrid"></div>
 
   </section>
 
@@ -647,10 +733,20 @@ footer p{
       <li><span class="check">✓</span> 2 kali revisi</li>
     </ul>
 
+    
     <div class="price-box">
-      <span>Harga paket</span>
-      <strong>Hubungi kami untuk informasi harga</strong>
+      <span>Harga Paket Standard</span>
+
+      <span class="old-price">Harga normal Rp149.000</span>
+
+      <strong class="new-price">Rp99.000</strong>
+
+      <span class="price-note">
+        Harga launching untuk 10 pelanggan pertama.
+        Termasuk pengisian data undangan dan 2 kali revisi.
+      </span>
     </div>
+
 
     <div style="display:flex;gap:9px;flex-wrap:wrap">
 
@@ -765,11 +861,22 @@ function render(){
 
       <h3>${p.name}</h3>
 
-      <div class="desc">
-        ${p.subtitle}. Klik untuk melihat detail paket dan demo.
-      </div>
+      
+        <div class="desc">
+          ${p.subtitle}. Klik untuk melihat detail paket dan demo.
+        </div>
 
-      <div class="card-actions">
+        <div class="product-price">
+          <span class="price-old">Rp149.000</span>
+          <span class="price-new">Rp99.000</span>
+        </div>
+
+        <div class="promo-label">
+          ✨ LAUNCHING PRICE · 10 PELANGGAN PERTAMA
+        </div>
+
+        <div class="card-actions">
+
 
         <button onclick="openProduct('${p.code}')">
           Detail
@@ -821,8 +928,23 @@ document.getElementById("orderBtn").onclick=()=>{
 
   if(!selectedProduct)return;
 
-  const msg=
-    `Halo Nuvora Creative, saya tertarik dengan undangan ${selectedProduct.name} (${selectedProduct.code}) paket Standard. Mohon info harga dan cara pemesanannya.`;
+  
+const msg =
+  `Halo Nuvora Creative!
+
+Saya tertarik memesan undangan digital:
+
+Nama desain: ${selectedProduct.name}
+Kode produk: ${selectedProduct.code}
+Paket: Standard
+
+Saya melihat harga launching Rp99.000
+(dari harga normal Rp149.000).
+
+Mohon informasi ketersediaan promo dan proses pemesanannya.
+
+Terima kasih.`;
+
 
   if(
     !WHATSAPP_NUMBER ||
