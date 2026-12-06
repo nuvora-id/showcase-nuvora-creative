@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -173,50 +172,39 @@ section{padding:36px 0 54px}
 
 .visual{
   aspect-ratio:4/4.4;
-  background:linear-gradient(145deg,#e8dfd2,#f8f5ef);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  position:relative
+  background:#eee8de;
+  position:relative;
+  overflow:hidden;
+  padding:0;
 }
 
-.mock{
-  width:72%;
-  height:84%;
-  background:#fffdf8;
-  border:1px solid #d9cbb7;
-  box-shadow:0 12px 30px #51463820;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
-  color:#75634d
+.cover-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
-.mock .orn{
-  font:28px Georgia,serif;
-  color:#b39a75
+.num{
+  position:absolute;
+  left:14px;
+  top:14px;
+  z-index:2;
+  font-size:10px;
+  letter-spacing:.14em;
+  color:#796d5d;
 }
 
-.mock strong{
-  font:22px Georgia,serif;
-  font-weight:400;
-  margin:12px 0
-}
-
-.mock small{
-  font-size:8px;
-  letter-spacing:.2em;
-  line-height:2
-}
-
-.mock .rule{
-  width:35px;
-  border-top:1px solid #bca681;
-  margin:12px
+.state{
+  position:absolute;
+  right:12px;
+  top:12px;
+  z-index:2;
+  background:#fffefaE8;
+  padding:6px 9px;
+  font-size:9px;
+  letter-spacing:.1em;
+  color:#78664d;
 }
 
 .num{
@@ -516,7 +504,7 @@ footer p{
     </div>
 
     <div class="filters" id="filters">
-      <button class="filter active" data-ilter="All">Semua Produk</button>
+      <button class="filter active" data-filter="All">Semua Produk</button>
       <button class="filter" data-filter="Standard">Standard</button>
       <button class="filter" data-filter="Classic">Classic</button>
       <button class="filter" data-filter="Premium">Premium</button>
@@ -695,48 +683,48 @@ const WHATSAPP_NUMBER = "62895640288844";
 
 // DATA PRODUK
 const products = [
-
  {
   code:"WD001",
   name:"Navy Royal",
   subtitle:"Wedding Invitation · Standard",
-  demo:"https://nuvora-id.github.io/Standar-1.4/"
+  demo:"https://nuvora-id.github.io/Standar-1.1/",
+  cover:"standar 1.jpeg"
  },
-
  {
   code:"WD002",
   name:"Eternal Vows",
   subtitle:"Wedding Invitation · Standard",
-  demo:"https://nuvora-id.github.io/Standar-1.5/"
+  demo:"https://nuvora-id.github.io/Standar-1.2/",
+  cover:"standar 2.jpeg"
  },
-
  {
   code:"WD003",
   name:"Ivory Botanical",
   subtitle:"Wedding Invitation · Standard",
-  demo:"https://nuvora-id.github.io/Standar-1.2/"
+  demo:"https://nuvora-id.github.io/Standar-1.3/",
+  cover:"standar 3.jpeg"
  },
-
  {
   code:"WD004",
   name:"Golden Promise",
   subtitle:"Wedding Invitation · Standard",
-  demo:"https://nuvora-id.github.io/Standar-1.3/"
+  demo:"https://nuvora-id.github.io/Standar-1.4/",
+  cover:"standar 4.jpeg"
  },
-
  {
   code:"WD005",
   name:"Modern Elegant",
   subtitle:"Wedding Invitation · Standard",
-  demo:"https://nuvora-id.github.io/Standar-1.1/"
+  demo:"https://nuvora-id.github.io/Standar-1.5/",
+  cover:"standar 5.jpeg"
  },
-
-{
+ {
   code:"WD006",
   name:"Black Gold",
   subtitle:"Wedding Invitation · Standard",
-  demo:"https://nuvora-id.github.io/standar-1.6/"
-}
+  demo:"https://nuvora-id.github.io/standar-1.6/",
+  cover:"standar 6.jpeg"
+ }
 ];
 
 
@@ -762,26 +750,12 @@ function render(){
       <span class="num">${p.code}</span>
       <span class="state">STANDARD</span>
 
-      <div class="mock">
-
-        <div class="orn">❧</div>
-
-        <small>THE WEDDING OF</small>
-
-        <strong>${p.name}</strong>
-
-        <div class="rule"></div>
-
-        <small>
-          TOGETHER WITH THEIR FAMILIES<br>
-          INVITE YOU TO CELEBRATE
-        </small>
-
-        <div class="orn" style="font-size:18px;margin-top:14px">
-          ✦
-        </div>
-
-      </div>
+      <img
+        class="cover-img"
+        src="${p.cover}"
+        alt="Sampul ${p.name}"
+        loading="lazy"
+      >
 
     </div>
 
@@ -819,7 +793,6 @@ function render(){
  `).join("");
 
 }
-
 
 // MEMBUKA DETAIL PRODUK
 function openProduct(code){
