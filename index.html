@@ -507,6 +507,161 @@ footer p{
   .tiers{grid-template-columns:1fr 1fr}
   .card-actions{flex-direction:column}
 }
+
+/* WHY CHOOSE NUVORA */
+.why-section {
+  background: #eee8de;
+  padding: 55px 0;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.why-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.why-icon {
+  font: 28px Georgia, serif;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.why-card h3 {
+  font: 19px Georgia, serif;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.why-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* OPTIONAL ADD-ONS */
+.addons-section {
+  padding: 55px 0;
+}
+
+.addons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.addon-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 22px;
+}
+
+.addon-card h3 {
+  font: 19px Georgia, serif;
+  font-weight: 400;
+  margin: 0 0 9px;
+}
+
+.addon-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  min-height: 42px;
+}
+
+.addon-price {
+  display: block;
+  margin-top: 14px;
+  color: var(--gold);
+  font: 19px Georgia, serif;
+}
+
+.addon-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 22px auto 0;
+}
+
+/* FAQ */
+.faq-section {
+  background: #eee8de;
+  padding: 55px 0;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 28px auto 0;
+}
+
+.faq-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  padding: 17px 20px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE UNTUK BAGIAN BARU */
+@media(max-width:760px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .addons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:430px) {
+  .why-grid,
+  .addons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .addon-card p {
+    min-height: auto;
+  }
+}
+
 </style>
 </head>
 
@@ -520,7 +675,9 @@ footer p{
 
   <nav class="nav">
     <a href="#collection">Koleksi</a>
-    <a href="#tiers">Pilihan Tier</a>
+    <a href="#tiers">Paket</a>
+    <a href="#addons">Add-ons</a>
+    <a href="#faq">FAQ</a>
     <a href="#order">Cara Pesan</a>
   </nav>
 </header>
@@ -543,6 +700,43 @@ footer p{
       “a togetherness that will always be there.”
     </div>
   </div>
+
+  
+  <section class="why-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">THE NUVORA EXPERIENCE</div>
+        <h2>Why Choose Nuvora?</h2>
+        <p>Little details, beautifully made for your special day.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-icon">✦</div>
+          <h3>Elegant Designs</h3>
+          <p>Desain undangan digital yang elegan untuk melengkapi momen istimewamu.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-icon">♡</div>
+          <h3>Personalized Details</h3>
+          <p>Detail undangan disesuaikan dengan informasi dan foto pilihanmu.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-icon">✧</div>
+          <h3>Easy to Share</h3>
+          <p>Bagikan undangan dengan praktis melalui WhatsApp dan media sosial.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-icon">❀</div>
+          <h3>Personal Assistance</h3>
+          <p>Kami membantu proses pengisian data hingga undangan siap digunakan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="collection" class="wrap">
 
@@ -591,8 +785,8 @@ footer p{
     margin:0;
   ">
     Nikmati undangan digital Standard hanya
-    <strong style="color:#9b7655">Rp99.000</strong>
-    dari harga normal Rp149.000.
+    <strong style="color:#9b7655">Rp79.000</strong>
+    dari harga normal Rp119.000.
     <br>
     Berlaku untuk 10 pelanggan pertama.
   </p>
@@ -655,6 +849,66 @@ footer p{
     </section>
   </div>
 
+
+  <section class="wrap addons-section" id="addons">
+    <div class="section-head">
+      <div class="eyebrow">MAKE IT MORE PERSONAL</div>
+      <h2>Optional Add-ons</h2>
+      <p>
+        Add a little more to your invitation with our additional features.
+      </p>
+    </div>
+
+    <div class="addons-grid">
+      <article class="addon-card">
+        <h3>Additional 5 Photos</h3>
+        <p>Tambahan kapasitas foto untuk galeri undangan.</p>
+        <span class="addon-price">Rp10.000</span>
+      </article>
+
+      <article class="addon-card">
+        <h3>Additional Video</h3>
+        <p>Tambahkan video pilihanmu ke dalam halaman undangan.</p>
+        <span class="addon-price">Rp15.000</span>
+      </article>
+
+      <article class="addon-card">
+        <h3>Digital Guest Book</h3>
+        <p>Fitur buku tamu digital untuk menerima ucapan dari tamu.</p>
+        <span class="addon-price">Rp25.000</span>
+      </article>
+
+      <article class="addon-card">
+        <h3>QR Code Invitation</h3>
+        <p>QR Code yang mengarah langsung ke halaman undanganmu.</p>
+        <span class="addon-price">Rp10.000</span>
+      </article>
+
+      <article class="addon-card">
+        <h3>Custom Background</h3>
+        <p>Penyesuaian background sesuai permintaan pelanggan.</p>
+        <span class="addon-price">Rp20.000</span>
+      </article>
+
+      <article class="addon-card">
+        <h3>Additional Section</h3>
+        <p>Tambahan section seperti Love Story, Wedding Timeline, atau Dress Code.</p>
+        <span class="addon-price">Mulai Rp20.000</span>
+      </article>
+
+      <article class="addon-card">
+        <h3>Custom Features</h3>
+        <p>Fitur tambahan khusus sesuai kebutuhan undangan.</p>
+        <span class="addon-price">By Request</span>
+      </article>
+    </div>
+
+    <p class="addon-note">
+      *Harga dapat menyesuaikan tingkat kesulitan pengerjaan.
+      Video disediakan oleh pelanggan. Biaya akan dikonfirmasi sebelum pengerjaan.
+    </p>
+  </section>
+
   <section class="wrap" id="order">
 
     <div class="section-head">
@@ -689,6 +943,58 @@ footer p{
         <p>Kirim kode produk melalui WhatsApp untuk konsultasi.</p>
       </div>
 
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">GOOD TO KNOW</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Some things you might want to know before ordering.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Bagaimana cara memesan undangan digital?</summary>
+          <p>Pilih desain yang kamu sukai, lihat demonya, lalu hubungi kami melalui WhatsApp untuk melanjutkan pemesanan.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Berapa lama proses pengerjaan undangan?</summary>
+          <p>Estimasi pengerjaan sekitar 1–2 hari kerja setelah seluruh data dan foto diterima lengkap. Waktu pengerjaan dapat menyesuaikan antrean dan tingkat kesulitan pesanan.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah saya bisa melakukan revisi?</summary>
+          <p>Bisa. Jumlah revisi mengikuti paket yang dipilih: Standard 2 kali, Classic 3 kali, Premium 4 kali, dan Exclusive 5 kali. Satu kali revisi dihitung sebagai satu kumpulan permintaan perubahan.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apa saja yang perlu disiapkan sebelum memesan?</summary>
+          <p>Siapkan nama kedua mempelai, detail acara, lokasi, foto, serta informasi lain yang dibutuhkan sesuai paket pilihanmu.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah musik latar bisa menggunakan pilihan sendiri?</summary>
+          <p>Bisa. Kamu dapat memberikan pilihan musik yang ingin digunakan sebagai musik latar undangan.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah undangan bisa dibagikan melalui WhatsApp?</summary>
+          <p>Tentu. Undangan digital dapat dibagikan melalui WhatsApp maupun media sosial lainnya.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah bisa menambahkan fitur di luar paket?</summary>
+          <p>Bisa. Kami menyediakan layanan add-ons untuk tambahan foto, video, section, dan fitur khusus lainnya. Biaya akan diinformasikan terlebih dahulu.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apakah ada biaya tambahan untuk revisi di luar kuota?</summary>
+          <p>Permintaan perubahan di luar kuota revisi atau perubahan besar setelah persetujuan akhir dapat dikenakan biaya tambahan. Biaya akan dikonfirmasi sebelum pengerjaan.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -739,7 +1045,7 @@ footer p{
 
       <span class="old-price">Harga normal Rp149.000</span>
 
-      <strong class="new-price">Rp99.000</strong>
+      <strong class="new-price">Rp79.000</strong>
 
       <span class="price-note">
         Harga launching untuk 10 pelanggan pertama.
@@ -867,8 +1173,8 @@ function render(){
         </div>
 
         <div class="product-price">
-          <span class="price-old">Rp149.000</span>
-          <span class="price-new">Rp99.000</span>
+          <span class="price-old">Rp119.000</span>
+          <span class="price-new">Rp79.000</span>
         </div>
 
         <div class="promo-label">
@@ -938,8 +1244,8 @@ Nama desain: ${selectedProduct.name}
 Kode produk: ${selectedProduct.code}
 Paket: Standard
 
-Saya melihat harga launching Rp99.000
-(dari harga normal Rp149.000).
+Saya melihat harga launching Rp79.000
+(dari harga normal Rp119.000).
 
 Mohon informasi ketersediaan promo dan proses pemesanannya.
 
